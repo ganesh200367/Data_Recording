@@ -1,0 +1,23 @@
+{
+  "recording": {
+    "log_file_path": "/home/kganesh/exanic/logs/udp_packet_sources.log",
+    "recording_dir": "/home/kganesh/exanic/recordings",
+    "duration_seconds": 3600
+  },
+  "capture": {
+    "mode": "live",
+    "interface": "enp1s0",
+    "interface_ip": "10.176.32.131",
+    "bpf_filter": "udp"
+  },
+  "target_multicast": {
+    "ip": "239.70.70.31",
+    "port": 10831,
+    "exclude": true
+  },
+  "logging": {
+    "log_all_sources": true,
+    "unique_sources_only": true,
+    "console_summary_interval": 100
+  }
+}

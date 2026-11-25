@@ -1,0 +1,22 @@
+# DerivePointerAlignment: false
+# PointerAlignment: Left
+# PackConstructorInitializers: NextLineOnly
+# AllowAllArgumentsOnNextLine: false
+# AllowAllParametersOfDeclarationOnNextLine: false
+# ColumnLimit: 200
+BasedOnStyle: Google
+AccessModifierOffset: -2
+AlignConsecutiveAssignments:
+  Enabled: true
+AlignConsecutiveBitFields
+  Enabled: true
+AlignConsecutiveDeclarations:
+  Enabled: true
+AlignConsecutiveMacros:
+  Enabled: true
+AlignConsecutiveShortCaseStatements:
+  Enabled: true
+ColumnLimit: 120
+AllowShortFunctionsOnASingleLine: All
+IndentWidth: 4
+NamespaceIndentation: All

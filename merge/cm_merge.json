@@ -1,0 +1,23 @@
+{ 
+  "TBT_Base_Path":"/DATA/Tbtdata/",
+  "derivative_type":"CMCD",
+  "fo_derivative": {
+    "stream_start": 1,
+    "stream_end": 18,
+    "core_start": 30,
+    "core_end": 47
+  },
+  "cm_derivative": {
+    "stream_start": 1,
+    "stream_end": 5,
+    "core_start": 48,
+    "core_end": 52
+  },
+  "cd_derivative": {
+    "stream_start": 1,
+    "stream_end": 2,
+    "core_start": 53,
+    "core_end": 54
+  }
+  
+}

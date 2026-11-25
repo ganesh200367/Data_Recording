@@ -1,0 +1,6 @@
+{
+    "TOKENDATA_PATH": "/DATA/TokenData/",
+    "BHAVCOPY_PATH": "/devops/reference_files",
+    "DATE": "2026-05-05",
+    "NUM_CORES_TO_USE": 60
+}

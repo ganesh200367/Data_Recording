@@ -1,0 +1,162 @@
+/DATA/Tbtdata/20260408/merge/FO_merge_1.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_2.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_3.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_4.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_5.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_6.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_7.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_8.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_9.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_10.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_11.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_12.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_13.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_14.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_15.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_16.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_17.bin.gz
+/DATA/Tbtdata/20260408/merge/FO_merge_18.bin.gz
+StreamId: 6
+First Sequence No: 1
+First Timestamp: 1460084422195018501
+First Timestamp [IST]: 2026-04-08T03:00:22.195018501
+Last Timestamp: 1460129655241144996
+Last Timestamp [IST]: 2026-04-08T15:34:15.241144996
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 7
+First Sequence No: 1
+First Timestamp: 1460084423228941710
+First Timestamp [IST]: 2026-04-08T03:00:23.228941710
+Last Timestamp: 1460129655186898573
+Last Timestamp [IST]: 2026-04-08T15:34:15.186898573
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 2
+First Sequence No: 1
+First Timestamp: 1460084417983425641
+First Timestamp [IST]: 2026-04-08T03:00:17.983425641
+Last Timestamp: 1460129655293832297
+Last Timestamp [IST]: 2026-04-08T15:34:15.293832297
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 4
+First Sequence No: 1
+First Timestamp: 1460084420077226517
+First Timestamp [IST]: 2026-04-08T03:00:20.077226517
+Last Timestamp: 1460129655325632863
+Last Timestamp [IST]: 2026-04-08T15:34:15.325632863
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 3
+First Sequence No: 1
+First Timestamp: 1460084419051206920
+First Timestamp [IST]: 2026-04-08T03:00:19.051206920
+Last Timestamp: 1460129655355667295
+Last Timestamp [IST]: 2026-04-08T15:34:15.355667295
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 5
+First Sequence No: 1
+First Timestamp: 1460084421140018061
+First Timestamp [IST]: 2026-04-08T03:00:21.140018061
+Last Timestamp: 1460129655386384083
+Last Timestamp [IST]: 2026-04-08T15:34:15.386384083
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 1
+First Sequence No: 1
+First Timestamp: 1460084416957620625
+First Timestamp [IST]: 2026-04-08T03:00:16.957620625
+Last Timestamp: 1460129655501485894
+Last Timestamp [IST]: 2026-04-08T15:34:15.501485894
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 9
+First Sequence No: 1
+First Timestamp: 1460084425373527798
+First Timestamp [IST]: 2026-04-08T03:00:25.373527798
+Last Timestamp: 1460129655090213962
+Last Timestamp [IST]: 2026-04-08T15:34:15.090213962
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 8
+First Sequence No: 1
+First Timestamp: 1460084424331845162
+First Timestamp [IST]: 2026-04-08T03:00:24.331845162
+Last Timestamp: 1460129655312380487
+Last Timestamp [IST]: 2026-04-08T15:34:15.312380487
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 13
+First Sequence No: 1
+First Timestamp: 1460084429577277206
+First Timestamp [IST]: 2026-04-08T03:00:29.577277206
+Last Timestamp: 1460129659012109771
+Last Timestamp [IST]: 2026-04-08T15:34:19.012109771
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 11
+First Sequence No: 1
+First Timestamp: 1460084427454140826
+First Timestamp [IST]: 2026-04-08T03:00:27.454140826
+Last Timestamp: 1460129656394765105
+Last Timestamp [IST]: 2026-04-08T15:34:16.394765105
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 17
+First Sequence No: 1
+First Timestamp: 1460084433729409059
+First Timestamp [IST]: 2026-04-08T03:00:33.729409059
+Last Timestamp: 1460129659278447662
+Last Timestamp [IST]: 2026-04-08T15:34:19.278447662
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 10
+First Sequence No: 1
+First Timestamp: 1460084426384103682
+First Timestamp [IST]: 2026-04-08T03:00:26.384103682
+Last Timestamp: 1460129656082908066
+Last Timestamp [IST]: 2026-04-08T15:34:16.082908066
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 16
+First Sequence No: 1
+First Timestamp: 1460084432707227813
+First Timestamp [IST]: 2026-04-08T03:00:32.707227813
+Last Timestamp: 1460129658781540281
+Last Timestamp [IST]: 2026-04-08T15:34:18.781540281
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 18
+First Sequence No: 1
+First Timestamp: 1460084434746762275
+First Timestamp [IST]: 2026-04-08T03:00:34.746762275
+Last Timestamp: 1460129660275565025
+Last Timestamp [IST]: 2026-04-08T15:34:20.275565025
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 15
+First Sequence No: 1
+First Timestamp: 1460084431685769786
+First Timestamp [IST]: 2026-04-08T03:00:31.685769786
+Last Timestamp: 1460129659718549386
+Last Timestamp [IST]: 2026-04-08T15:34:19.718549386
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 14
+First Sequence No: 1
+First Timestamp: 1460084430667723625
+First Timestamp [IST]: 2026-04-08T03:00:30.667723625
+Last Timestamp: 1460129659275705388
+Last Timestamp [IST]: 2026-04-08T15:34:19.275705388
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 12
+First Sequence No: 1
+First Timestamp: 1460084428513444847
+First Timestamp [IST]: 2026-04-08T03:00:28.513444847
+Last Timestamp: 1460129659330727084
+Last Timestamp [IST]: 2026-04-08T15:34:19.330727084
+No of Missing Sequences: 0
+-------------------------------------

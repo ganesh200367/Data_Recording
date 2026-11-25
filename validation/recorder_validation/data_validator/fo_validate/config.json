@@ -1,0 +1,9 @@
+{
+    "stream": 0,
+    "start_date": "20260408",
+    "end_date": "20260408",
+    "base_path": "/DATA/Tbtdata/",
+    "log_path": "/DATA/live/data_validator/fo_validate/Validatelogs",
+    "derivative":"CM",
+    "num_stream":5
+}

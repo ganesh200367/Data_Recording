@@ -1,0 +1,37 @@
+   {   "NSE_Feed_Recorder_Settings":  
+    [
+      {
+        "DerivativeType": "CM",
+        "secondary_ip": "239.60.60.34",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10634,
+        "stream_id": 4,
+        "core_affinity": 41
+      },
+      {
+        "DerivativeType": "CM",
+        "secondary_ip": "239.60.60.35",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10635,
+        "stream_id": 5,
+        "core_affinity": 42
+      },
+      {
+        "DerivativeType": "CD",
+        "secondary_ip": "239.80.80.31",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10831,
+        "stream_id": 1,
+        "core_affinity": 43
+      },
+      {
+        "DerivativeType": "CD",
+        "secondary_ip": "239.80.80.32",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10832,
+        "stream_id": 2,
+        "core_affinity": 44
+      }
+    ],
+    "base_path":"/DATA/test"
+}

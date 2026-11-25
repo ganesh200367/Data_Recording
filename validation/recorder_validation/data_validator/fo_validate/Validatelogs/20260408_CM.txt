@@ -1,0 +1,45 @@
+/DATA/Tbtdata/20260408/merge/CM_merge_1.bin.gz
+/DATA/Tbtdata/20260408/merge/CM_merge_2.bin.gz
+/DATA/Tbtdata/20260408/merge/CM_merge_3.bin.gz
+/DATA/Tbtdata/20260408/merge/CM_merge_4.bin.gz
+/DATA/Tbtdata/20260408/merge/CM_merge_5.bin.gz
+StreamId: 5
+First Sequence No: 1
+First Timestamp: 1460087102287531672
+First Timestamp [IST]: 2026-04-08T03:45:02.287531672
+Last Timestamp: 1460108428200734866
+Last Timestamp [IST]: 2026-04-08T09:40:28.200734866
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 1
+First Sequence No: 1
+First Timestamp: 1460087102295123502
+First Timestamp [IST]: 2026-04-08T03:45:02.295123502
+Last Timestamp: 1460133255955207993
+Last Timestamp [IST]: 2026-04-08T16:34:15.955207993
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 4
+First Sequence No: 1
+First Timestamp: 1460087102326248159
+First Timestamp [IST]: 2026-04-08T03:45:02.326248159
+Last Timestamp: 1460133261812325292
+Last Timestamp [IST]: 2026-04-08T16:34:21.812325292
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 3
+First Sequence No: 1
+First Timestamp: 1460087102275265571
+First Timestamp [IST]: 2026-04-08T03:45:02.275265571
+Last Timestamp: 1460133257828678652
+Last Timestamp [IST]: 2026-04-08T16:34:17.828678652
+No of Missing Sequences: 0
+-------------------------------------
+StreamId: 2
+First Sequence No: 1
+First Timestamp: 1460087102276673691
+First Timestamp [IST]: 2026-04-08T03:45:02.276673691
+Last Timestamp: 1460133265449845586
+Last Timestamp [IST]: 2026-04-08T16:34:25.449845586
+No of Missing Sequences: 0
+-------------------------------------

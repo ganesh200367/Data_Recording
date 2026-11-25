@@ -1,0 +1,204 @@
+{
+    "NSE_Feed_Recorder_Settings": [
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.31",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10831,
+        "stream_id": 1,
+        "core_affinity": 0
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.32",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10832,
+        "stream_id": 2,
+        "core_affinity": 1
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.33",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10833,
+        "stream_id": 3,
+        "core_affinity": 2
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.34",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10834,
+        "stream_id": 4,
+        "core_affinity": 3
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.35",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10835,
+        "stream_id": 5,
+        "core_affinity": 4
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.36",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10836,
+        "stream_id": 6,
+        "core_affinity": 5
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.37",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10837,
+        "stream_id": 7,
+        "core_affinity": 6
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.38",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10838,
+        "stream_id": 8,
+        "core_affinity": 7
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.39",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10839,
+        "stream_id": 9,
+        "core_affinity": 8
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.40",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10840,
+        "stream_id": 10,
+        "core_affinity": 9
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.71",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10871,
+        "stream_id": 11,
+        "core_affinity": 10
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.72",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10872,
+        "stream_id": 12,
+        "core_affinity": 11
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.73",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10873,
+        "stream_id": 13,
+        "core_affinity": 12
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.74",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10874,
+        "stream_id": 14,
+        "core_affinity": 13
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.75",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10875,
+        "stream_id": 15,
+        "core_affinity": 14
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.76",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10876,
+        "stream_id": 16,
+        "core_affinity": 15
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.77",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10877,
+        "stream_id": 17,
+        "core_affinity": 16
+      },
+      {
+        "DerivativeType": "FO",
+        "secondary_ip": "239.70.70.78",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10878,
+        "stream_id": 18,
+        "core_affinity": 17
+      }, 
+      {
+        "DerivativeType": "CM",
+        "secondary_ip": "239.60.60.31",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10631,
+        "stream_id": 1,
+        "core_affinity": 18
+      },
+      {"DerivativeType": "CM",
+        "secondary_ip": "239.60.60.32",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10632,
+        "stream_id": 2,
+        "core_affinity": 19
+      },
+      {
+        "DerivativeType": "CM",
+        "secondary_ip": "239.60.60.33",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10633,
+        "stream_id": 3,
+        "core_affinity": 20
+      },
+      {
+        "DerivativeType": "CM",
+        "secondary_ip": "239.60.60.34",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10634,
+        "stream_id": 4,
+        "core_affinity": 21
+      },
+      {
+        "DerivativeType": "CM",
+        "secondary_ip": "239.60.60.35",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10635,
+        "stream_id": 5,
+        "core_affinity": 22
+      },
+      {
+        "DerivativeType": "CD",
+        "secondary_ip": "239.80.80.31",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10831,
+        "stream_id": 1,
+        "core_affinity": 23
+      },
+      {
+        "DerivativeType": "CD",
+        "secondary_ip": "239.80.80.32",
+        "interface": "10.238.50.131  ",
+        "secondary_port": 10832,
+        "stream_id": 2,
+        "core_affinity": 24
+      }
+    ],
+    "base_path":"/DATA/test"
+  }

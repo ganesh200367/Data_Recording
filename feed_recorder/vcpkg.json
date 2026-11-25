@@ -1,0 +1,7 @@
+{
+    "name": "nse-feed-recorder",
+    "version-string": "0.1.0",
+    "dependencies": [
+        "nlohmann-json"
+    ]
+}

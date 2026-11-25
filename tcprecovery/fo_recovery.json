@@ -1,0 +1,13 @@
+{
+    "TCP_Recovery": [
+        {
+            "type": "FO",
+            "ip": "172.28.124.30",
+            "port": 10990,
+            "start_stream": 1,
+            "end_stream": 18
+        }
+    ],
+    "base_path": "/DATA/Tbtdata",
+    "recovery_path":"/DATA/Tbtdata"
+}
