@@ -1,0 +1,25 @@
+{
+    "TCP_Recovery": [
+        {
+            "type": "CM",
+            "ip": "172.28.124.34",
+            "port": 10984,
+            "start_stream": 1,
+            "end_stream": 5
+        },
+        {
+            "type": "CD",
+            "ip": "172.28.124.32",
+            "port": 10970,
+            "start_stream": 1,
+            "end_stream": 2
+        }
+    ],
+    "base_path": "/DATA/Tbtdata",
+    "recovery_path": "/DATA/Tbtdata/backup_recovery",
+    "compression": "zstd",
+    "compression_level": 3,
+    "request_gap_ms": 20,
+    "recv_timeout_sec": 10,
+    "range_mode": "all"
+}

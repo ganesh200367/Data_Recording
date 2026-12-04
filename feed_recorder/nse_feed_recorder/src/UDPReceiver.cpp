@@ -1,104 +1,194 @@
-#include "../include/UDPReceiver.hpp"
+#include "UDPReceiver.hpp"
 
 #include <arpa/inet.h>
-#include <fcntl.h>
+#include <netinet/in.h>
+#include <poll.h>
 #include <unistd.h>
 
-#include <cstdint>
+#include <cerrno>
+#include <cstdlib>
 #include <cstring>
 #include <iostream>
+#include <stdexcept>
 #include <utility>
 
-// using std::string;
+namespace {
 
-UDPReceiver::UDPReceiver(std::string derivative_, std::string multicast_group_, std::string network_interface_,
-                         uint16_t port_, uint16_t stream_id_, FileWriter &file_writer_)
+// Layout of the SCM_TIMESTAMPING control message: [0] software, [1] deprecated, [2] raw hardware.
+struct ScmTimestamping {
+    timespec ts[3];
+};
+
+auto ToNs(const timespec &ts_) -> int64_t { return static_cast<int64_t>(ts_.tv_sec) * 1'000'000'000LL + ts_.tv_nsec; }
+
+}  // namespace
+
+UDPReceiver::UDPReceiver(std::string derivative_, std::string multicast_group_, std::string interface_ip_,
+                         uint16_t port_, uint16_t stream_id_, const ReceiverOptions &options_,
+                         FileWriter &file_writer_, StreamStats &stats_)
     : _m_multicast_group(std::move(multicast_group_)),
-      _m_network_interface(std::move(network_interface_)),
+      _m_interface_ip(std::move(interface_ip_)),
       _m_port(port_),
       _m_stream_id(stream_id_),
       _m_derivative(std::move(derivative_)),
-      _m_file_writer(file_writer_) {}
+      _m_options(options_),
+      _m_file_writer(file_writer_),
+      _m_stats(stats_) {}
+
+UDPReceiver::~UDPReceiver() {
+    if (_m_sockfd >= 0) close(_m_sockfd);
+}
 
 void UDPReceiver::SetupSocket() {
-    _m_sockfd = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
-    if (_m_sockfd < 0) {
-        perror("socket");
-        exit(1);
+    const std::string name = _m_derivative + "_" + std::to_string(_m_stream_id);
+    auto fail = [&](const std::string &what_) {
+        throw std::runtime_error(name + ": " + what_ + ": " + std::strerror(errno));
+    };
+
+    _m_sockfd = socket(AF_INET, SOCK_DGRAM | SOCK_NONBLOCK | SOCK_CLOEXEC, IPPROTO_UDP);
+    if (_m_sockfd < 0) fail("socket");
+
+    int one = 1;
+    if (setsockopt(_m_sockfd, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one)) < 0) fail("SO_REUSEADDR");
+
+    // SO_RCVBUFFORCE ignores net.core.rmem_max (needs CAP_NET_ADMIN); fall back to the capped option.
+    int rcvbuf = _m_options.socket_rcvbuf_bytes;
+    if (setsockopt(_m_sockfd, SOL_SOCKET, SO_RCVBUFFORCE, &rcvbuf, sizeof(rcvbuf)) < 0 &&
+        setsockopt(_m_sockfd, SOL_SOCKET, SO_RCVBUF, &rcvbuf, sizeof(rcvbuf)) < 0) {
+        fail("SO_RCVBUF");
+    }
+    int       actual = 0;
+    socklen_t len    = sizeof(actual);
+    getsockopt(_m_sockfd, SOL_SOCKET, SO_RCVBUF, &actual, &len);
+    if (actual / 2 < rcvbuf) {  // kernel reports double the usable size
+        std::cerr << "[WARN] " << name << ": socket receive buffer is " << actual / 2 << " bytes, wanted " << rcvbuf
+                  << ". Run as root or raise net.core.rmem_max." << std::endl;
     }
 
-    uint32_t reuse = 1;
-    if (setsockopt(_m_sockfd, SOL_SOCKET, SO_REUSEADDR, &reuse,
-                   sizeof(reuse)) <  // allowing the socket to reuse local addresses (useful for quickly restarting
-                                     // servers that bind to the same port).
-        0) {
-        perror("setsockopt");
-        exit(1);
+    // Binding to the group address (not INADDR_ANY) keeps streams that share a port separate.
+    sockaddr_in addr{};
+    addr.sin_family = AF_INET;
+    addr.sin_port   = htons(_m_port);
+    if (inet_pton(AF_INET, _m_multicast_group.c_str(), &addr.sin_addr) != 1) {
+        errno = EINVAL;
+        fail("bad multicast address '" + _m_multicast_group + "'");
+    }
+    if (bind(_m_sockfd, reinterpret_cast<sockaddr *>(&addr), sizeof(addr)) < 0) fail("bind");
+
+    ip_mreq mreq{};
+    mreq.imr_multiaddr = addr.sin_addr;
+    if (inet_pton(AF_INET, _m_interface_ip.c_str(), &mreq.imr_interface) != 1) {
+        errno = EINVAL;
+        fail("bad interface address '" + _m_interface_ip + "'");
+    }
+    if (setsockopt(_m_sockfd, IPPROTO_IP, IP_ADD_MEMBERSHIP, &mreq, sizeof(mreq)) < 0) fail("IP_ADD_MEMBERSHIP");
+
+    std::string error;
+    if (!EnableSocketTimestamping(_m_sockfd, _m_options.timestamp_source, error)) {
+        throw std::runtime_error(name + ": " + error);
     }
 
-    struct sockaddr_in addr{};
-    memset(&addr, 0, sizeof(addr));
-    addr.sin_family      = AF_INET;
-    addr.sin_addr.s_addr = inet_addr(_m_multicast_group.c_str());
-    addr.sin_port        = htons(_m_port);
-
-    if (bind(_m_sockfd, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
-        perror("bind");
-        exit(1);
-    }
-
-    struct ip_mreq mreq{};
-    mreq.imr_multiaddr.s_addr = inet_addr(_m_multicast_group.c_str());
-    // mreq.imr_interface.s_addr = htonl(INADDR_ANY);
-    // mreq.imr_interface.s_addr = inet_addr("172.25.100.107");
-    mreq.imr_interface.s_addr = inet_addr(_m_network_interface.c_str());
-    if (setsockopt(_m_sockfd, IPPROTO_IP, IP_ADD_MEMBERSHIP, &mreq,  // to join multicast group
-                   sizeof(mreq)) < 0) {
-        perror("setsockopt");
-        exit(1);
-    }
-
-    constexpr uint64_t recvBufferSize = 16UL * 1024 * 1024;
-    if (setsockopt(_m_sockfd, SOL_SOCKET, SO_RCVBUF, &recvBufferSize,  // to set buffer size
-                   sizeof(recvBufferSize)) < 0) {
-        std::cout << "Unable to set buffer size of socket num = " << _m_stream_id << "error!!!";
-        close(_m_sockfd);
-        std::exit(EXIT_FAILURE);
-    }
-
-    if (fcntl(_m_sockfd, F_SETFL, O_NONBLOCK) < 0) {
-        std::cout << "Failed to set non blocking option to fd :" << _m_sockfd << std::endl;
+    for (int i = 0; i < kBatch; ++i) {
+        _m_iov[i] = {_m_packets[i], kPacketBufSize};
+        _m_msgs[i] = {};
+        _m_msgs[i].msg_hdr.msg_iov    = &_m_iov[i];
+        _m_msgs[i].msg_hdr.msg_iovlen = 1;
     }
 }
 
-void UDPReceiver::HandleReceive(bool is_primary_) {
-    uint16_t dataLength = 45;
-    char     data[dataLength];
+void UDPReceiver::Run(const std::atomic<bool> &stop_flag_) {
+    pollfd pfd{_m_sockfd, POLLIN, 0};
 
-    long nbytes = recv(_m_sockfd, data, dataLength, 0);
+    while (!stop_flag_.load(std::memory_order_relaxed)) {
+        // recvmmsg overwrites msg_controllen / msg_flags, so reset them every call.
+        for (int i = 0; i < kBatch; ++i) {
+            _m_msgs[i].msg_hdr.msg_control    = _m_control[i];
+            _m_msgs[i].msg_hdr.msg_controllen = kControlSize;
+            _m_msgs[i].msg_hdr.msg_flags      = 0;
+        }
 
-    if (nbytes < 0) {
-        perror("recv");
-        exit(1);
+        int count = recvmmsg(_m_sockfd, _m_msgs, kBatch, MSG_DONTWAIT, nullptr);
+        if (count > 0) {
+            for (int i = 0; i < count; ++i) HandlePacket(_m_msgs[i], _m_packets[i]);
+            if (count == kBatch) continue;  // probably more queued; keep draining before touching the disk
+        } else if (count < 0 && errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR) {
+            std::cerr << "[ERROR] " << _m_derivative << "_" << _m_stream_id << ": recvmmsg: " << std::strerror(errno)
+                      << std::endl;
+        }
+
+        // Socket drained: good moment to push buffered data to disk.
+        _m_file_writer.FlushIfDue(MonotonicCoarseNs());
+
+        if (!_m_options.busy_poll && count <= 0) poll(&pfd, 1, 100);
     }
-    if (nbytes == 45 || nbytes == 38) {
-        auto *receivebuffer = reinterpret_cast<StreamHeader *>(data);
+    _m_file_writer.Flush();
+}
 
-        uint16_t messageLength         = receivebuffer->_msglength;
-        uint32_t currentSequenceNumber = receivebuffer->_sequenceNumber;
-
-        if (is_primary_) {
-            if (messageLength == 38 || messageLength == 45) {
-                _m_file_writer.WriteMessage(currentSequenceNumber, data, messageLength, _m_stream_id, _m_derivative);
+auto UDPReceiver::PickTimestamp(const msghdr &hdr_, bool &from_nic_) -> uint64_t {
+    int64_t hw = 0;
+    int64_t sw = 0;
+    for (cmsghdr *c = CMSG_FIRSTHDR(const_cast<msghdr *>(&hdr_)); c != nullptr;
+         c = CMSG_NXTHDR(const_cast<msghdr *>(&hdr_), c)) {
+        if (c->cmsg_level != SOL_SOCKET) continue;
+        if (c->cmsg_type == SCM_TIMESTAMPING) {
+            ScmTimestamping stamps{};
+            std::memcpy(&stamps, CMSG_DATA(c), sizeof(stamps));
+            sw = ToNs(stamps.ts[0]);
+            hw = ToNs(stamps.ts[2]);
+        } else if (c->cmsg_type == SO_RXQ_OVFL) {
+            uint32_t drops = 0;
+            std::memcpy(&drops, CMSG_DATA(c), sizeof(drops));
+            if (drops != _m_last_kernel_drop_count) {
+                Bump(_m_stats.kernel_drops, drops - _m_last_kernel_drop_count);
+                _m_last_kernel_drop_count = drops;
             }
         }
     }
-   
+
+    int64_t chosen = 0;
+    if (_m_options.timestamp_source == TimestampSource::Hardware && hw != 0) {
+        chosen   = hw + _m_options.hw_timestamp_offset_ns;
+        from_nic_ = true;
+        if (!_m_checked_hw_clock) {
+            _m_checked_hw_clock = true;
+            const int64_t skew  = chosen - RealtimeNs();
+            if (skew > 1'000'000'000LL || skew < -1'000'000'000LL) {
+                std::cerr << "[WARN] " << _m_derivative << "_" << _m_stream_id << ": NIC clock differs from system clock by "
+                          << skew / 1'000'000 << " ms. Sync the PHC (ptp4l/phc2sys) or set hw_timestamp_offset_ns."
+                          << std::endl;
+            }
+        }
+        return ToRecorderTimestamp(chosen);
+    }
+
+    if (_m_options.timestamp_source == TimestampSource::Hardware && !_m_warned_no_hw) {
+        _m_warned_no_hw = true;
+        std::cerr << "[WARN] " << _m_derivative << "_" << _m_stream_id
+                  << ": packet arrived without a NIC timestamp, using kernel/system time instead" << std::endl;
+    }
+    from_nic_ = false;
+    chosen = sw != 0 ? sw : RealtimeNs();
+    return ToRecorderTimestamp(chosen);
 }
 
-auto UDPReceiver::GetSockfd() const -> int { return _m_sockfd; }
+void UDPReceiver::HandlePacket(const mmsghdr &msg_, const char *data_) {
+    bool           from_nic  = false;
+    const uint64_t timestamp = PickTimestamp(msg_.msg_hdr, from_nic);
+    const unsigned nbytes    = msg_.msg_len;
 
+    if ((msg_.msg_hdr.msg_flags & MSG_TRUNC) != 0 || nbytes < sizeof(StreamHeader)) {
+        Bump(_m_stats.bad_packets);
+        return;
+    }
+    StreamHeader header{};
+    std::memcpy(&header, data_, sizeof(header));
 
-
-
-
+    // Only order (38) and trade (45) messages are recorded; merge relies on exactly these sizes.
+    if ((header._msglength != 38 && header._msglength != 45) || header._msglength != nbytes) {
+        Bump(_m_stats.bad_packets);
+        return;
+    }
+    if (_m_file_writer.WriteMessage(header._sequenceNumber, timestamp, data_, header._msglength)) {
+        Bump(from_nic ? _m_stats.hw_timestamps : _m_stats.fallback_timestamps);
+    }
+}

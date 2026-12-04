@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -static CMakeFiles/stream_report.dir/src/main.cpp.o CMakeFiles/stream_report.dir/src/Reader.cpp.o CMakeFiles/stream_report.dir/src/Analyzer.cpp.o CMakeFiles/stream_report.dir/src/Report.cpp.o CMakeFiles/stream_report.dir/ReportTemplate.cpp.o -o stream_report  /usr/lib/x86_64-linux-gnu/libzstd.a 

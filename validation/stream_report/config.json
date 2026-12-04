@@ -1,0 +1,19 @@
+{
+    "derivative": "FO",
+    "num_stream": 18,
+    "start_date": "20261202",
+    "end_date": "20261202",
+    "base_path": "/data/tbt",
+    "recovery_path": "/data/tbt",
+    "secondary_base_path": "",
+    "output_path": "/home/admin/logs/validatior",
+    "check_recovery": false,
+    "check_merge": true,
+    "merge_only":true,
+    "threads": 0,
+    "market_close": "15:30",
+    "consumption_after": "15:30",
+    "expected_first_seq": 1,
+    "cluster_min_streams": 0,
+    "max_gap_rows": 500000
+}

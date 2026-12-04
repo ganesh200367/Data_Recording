@@ -1,40 +1,69 @@
 #ifndef UDPRECEIVER_H
 #define UDPRECEIVER_H
 
-#include <ifaddrs.h>
+#include <sys/socket.h>
+#include <sys/uio.h>
 
+#include <atomic>
+#include <cstdint>
 #include <string>
 
 #include "FileWriter.hpp"
+#include "StreamStats.hpp"
+#include "Timestamping.hpp"
+
+#pragma pack(push, 1)
+struct StreamHeader {
+    uint16_t _msglength;  // total message length including this header (38 = order, 45 = trade)
+    uint16_t _streamId;
+    uint32_t _sequenceNumber;
+};
+#pragma pack(pop)
+static_assert(sizeof(StreamHeader) == 8);
+
+struct ReceiverOptions {
+    TimestampSource timestamp_source{TimestampSource::Hardware};
+    int64_t         hw_timestamp_offset_ns{0};  // added to NIC timestamps (e.g. -37e9 if the PHC runs on TAI)
+    int             socket_rcvbuf_bytes{64 << 20};
+    bool            busy_poll{true};
+};
 
 class UDPReceiver {
   public:
-    UDPReceiver(std::string derivative_, std::string multicast_group_, std::string network_interface_, uint16_t port_,
-                uint16_t stream_id_, FileWriter &file_writer_);
-    void SetupSocket();
-    void HandleReceive(bool is_primary_);
-    [[nodiscard]] auto GetSockfd() const -> int;
+    UDPReceiver(std::string derivative_, std::string multicast_group_, std::string interface_ip_, uint16_t port_,
+                uint16_t stream_id_, const ReceiverOptions &options_, FileWriter &file_writer_, StreamStats &stats_);
+    ~UDPReceiver();
+    UDPReceiver(const UDPReceiver &)            = delete;
+    UDPReceiver &operator=(const UDPReceiver &) = delete;
 
-    // auto GetInterfaceAddress(const std::string &interface_name_) ->
-    // std::string;
+    void SetupSocket();                              // throws std::runtime_error on failure
+    void Run(const std::atomic<bool> &stop_flag_);  // receive loop until stop_flag_ is set
 
   private:
-    std::string _m_multicast_group;
-    std::string _m_network_interface;
-    uint16_t    _m_port;
-    uint16_t    _m_stream_id;
-    std::string _m_derivative;
-    FileWriter &_m_file_writer;
-    int         _m_sockfd;
+    static constexpr int    kBatch         = 64;
+    static constexpr size_t kPacketBufSize = 2048;  // larger than any valid message so truncation is detectable
+    static constexpr size_t kControlSize   = 256;
+
+    void HandlePacket(const mmsghdr &msg_, const char *data_);
+    auto PickTimestamp(const msghdr &hdr_, bool &from_nic_) -> uint64_t;
+
+    std::string     _m_multicast_group;
+    std::string     _m_interface_ip;
+    uint16_t        _m_port;
+    uint16_t        _m_stream_id;
+    std::string     _m_derivative;
+    ReceiverOptions _m_options;
+    FileWriter     &_m_file_writer;
+    StreamStats    &_m_stats;
+    int             _m_sockfd{-1};
+    uint32_t        _m_last_kernel_drop_count{0};
+    bool            _m_checked_hw_clock{false};
+    bool            _m_warned_no_hw{false};
+
+    alignas(64) char _m_packets[kBatch][kPacketBufSize];
+    alignas(64) char _m_control[kBatch][kControlSize];
+    iovec            _m_iov[kBatch];
+    mmsghdr          _m_msgs[kBatch];
 };
 
-#pragma pack(1)
-
- struct StreamHeader{
-    uint16_t _msglength;
-    uint16_t _streamId;
-    uint32_t _sequenceNumber;
-} ;
-// static_assert(sizeof(StreamHeader)==8);
-#pragma pack()
 #endif  // UDPRECEIVER_H

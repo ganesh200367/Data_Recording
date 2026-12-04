@@ -1,0 +1,18 @@
+{
+    "TCP_Recovery": [
+        {
+            "type": "FO",
+            "ip": "172.28.124.30",
+            "port": 10990,
+            "start_stream": 1,
+            "end_stream": 18
+        }
+    ],
+    "base_path": "/DATA/Tbtdata",
+    "recovery_path": "/DATA/Tbtdata",
+    "compression": "zstd",
+    "compression_level": 3,
+    "request_gap_ms": 20,
+    "recv_timeout_sec": 10,
+    "range_mode": "all"
+}

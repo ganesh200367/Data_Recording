@@ -200,5 +200,12 @@
         "core_affinity": 24
       }
     ],
-    "base_path":"/DATA/test"
+    "base_path":"/DATA/test",
+    "timestamp_source": "hardware",
+    "hw_timestamp_offset_ns": 0,
+    "socket_rcvbuf_bytes": 67108864,
+    "busy_poll": true,
+    "write_buffer_bytes": 1048576,
+    "flush_interval_us": 1000,
+    "stats_interval_sec": 30
   }

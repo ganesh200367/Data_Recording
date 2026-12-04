@@ -1,5 +1,5 @@
 ﻿
-add_executable(nse_feed_recorder "main.cpp" src/FileWriter.cpp src/EpollHandler.cpp src/UDPReceiver.cpp)
+add_executable(nse_feed_recorder "main.cpp" src/FileWriter.cpp src/UDPReceiver.cpp src/Timestamping.cpp)
 
 if(CMAKE_VERSION VERSION_GREATER 3.12)
 	set_property(TARGET nse_feed_recorder PROPERTY CXX_STANDARD 20)
@@ -21,6 +21,14 @@ find_package(nlohmann_json CONFIG REQUIRED)
 include(FindThreads)
 
 target_link_libraries(nse_feed_recorder PRIVATE ${PRJ_LIBRARIES})
+
+# Fully static binary: carries its own libstdc++/glibc, so a binary built on a new distro also runs on
+# older colo servers (otherwise: "GLIBCXX_3.4.xx / GLIBC_2.xx not found"). Needs the static glibc
+# archives (libc.a; package glibc-static on RHEL, part of libc6-dev on Ubuntu).
+option(NSE_STATIC_BUILD "Link nse_feed_recorder fully statically" ON)
+if(NSE_STATIC_BUILD)
+	target_link_options(nse_feed_recorder PRIVATE -static)
+endif()
 
 # TODO: Add tests and install targets if needed.
 add_custom_command(
