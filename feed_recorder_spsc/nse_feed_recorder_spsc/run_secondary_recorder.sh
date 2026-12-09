@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 # Starts the NSE feed recorder with the secondary-source config as root (via sudo), in the background,
 # with all output (stdout + stderr) written to a dated log file.
-# Run it as admin, by hand or from admin's crontab. Needs the sudoers rule in
-# /etc/sudoers.d/nse_recorder (see README / deployment notes) so sudo does not ask for a password.
+# Run it as admin, by hand or from admin's crontab. sudo gets its password from SUDO_PASS below
+# (set it, and keep this file chmod 700 so only its owner can read it).
 #
 #   ./run_secondary_recorder.sh
 #   stop:  ./stop_secondary_recorder.sh
 
-BIN="/home/admin/live/recording/udp_recorder/nse_feed_recorder_spsc"
-CONFIG="/home/admin/live/recording/udp_recorder/secondary_config.json"
-LOG_DIR="/home/admin/live/logs/recording/udp_recorder"
+BIN="/home/prod/live/recording/udp_recorder/fo/nse_feed_recorder_spsc"
+CONFIG="/home/prod/live/recording/udp_recorder/fo/secondary_config.json"
+LOG_DIR="/home/prod/live/logs/recording/udp_recorder/fo"
+# Password of the user running this script, fed to sudo -S. Keep this file chmod 700.
+SUDO_PASS="CHANGE_ME"
 
 LOG_FILE="${LOG_DIR}/secondary_recorder_$(date +%Y%m%d_%H%M%S).log"
 PID_FILE="${LOG_DIR}/secondary_recorder.pid"
@@ -24,8 +26,14 @@ if [[ -f "${PID_FILE}" ]] && ps -p "$(cat "${PID_FILE}")" > /dev/null 2>&1; then
 fi
 
 cd "$(dirname "${BIN}")" || exit 1
-# sudo -n: never prompt (cron has no terminal). The PID saved is sudo's; sudo passes SIGTERM on to the recorder.
-nohup sudo -n "${BIN}" "${CONFIG}" >> "${LOG_FILE}" 2>&1 &
+# sudo -S reads the password from stdin (works under cron, no terminal); -p '' hides the prompt.
+# The PID saved is sudo's; sudo passes SIGTERM on to the recorder.
+# Each log line is prefixed with the local time it was written, e.g. "2026-12-07 11:28:22 <line>".
+# Process substitution (not a pipe) keeps $! as sudo's PID; the stamper ignores SIGHUP like nohup does.
+nohup sudo -S -p '' "${BIN}" "${CONFIG}" <<< "${SUDO_PASS}" > >(
+    trap '' HUP
+    while IFS= read -r line; do printf '%(%F %T)T %s\n' -1 "${line}"; done >> "${LOG_FILE}"
+) 2>&1 &
 PID=$!
 echo "${PID}" > "${PID_FILE}"
 

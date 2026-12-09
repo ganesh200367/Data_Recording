@@ -1,0 +1,133 @@
+Testing 10 TCP endpoints ...
+Listening on 113 multicast groups for 10.0 s ...
+
+GROUP            NAME                         IP             PORT   STATUS   PACKETS  RATE       DETAIL                   
+--------------------------------------------------------------------------------------------------------------------------
+PV-COMBINED      CM [Source 1]                239.50.50.11   10811  NO DATA  0                                            
+PV-COMBINED      CM [Source 2]                239.50.50.16   10816  NO DATA  0                                            
+PV-COMBINED      CD [Source 1]                239.50.50.72   10872  OK       143      0.01 Mbps  first packet after 0.19 s
+PV-COMBINED      CD [Source 2]                239.50.50.77   10877  OK       144      0.01 Mbps  first packet after 0.19 s
+PV-COMBINED      FO Stream A [Source 1]       239.50.50.21   10821  NO DATA  0                                            
+PV-COMBINED      FO Stream A [Source 2]       239.50.50.26   10826  NO DATA  0                                            
+PV-COMBINED      CO [Source 1]                239.50.50.51   18051  NO DATA  0                                            
+PV-COMBINED      CO [Source 2]                239.50.50.56   10856  NO DATA  0                                            
+PV-COMBINED      SLBM [Source 1]              239.50.50.61   10861  OK       56       0.00 Mbps  first packet after 0.23 s
+PV-COMBINED      SLBM [Source 2]              239.50.50.66   10866  NO DATA  0                                            
+PV-STREAM-CM     CM Stream 1 [Source 1]       239.50.51.201  15201  OK       1084     0.26 Mbps  first packet after 0.17 s
+PV-STREAM-CM     CM Stream 1 [Source 2]       239.50.51.211  15211  OK       1085     0.26 Mbps  first packet after 0.14 s
+PV-STREAM-CM     CM Stream 2 [Source 1]       239.50.51.202  15202  OK       1457     0.35 Mbps  first packet after 0.13 s
+PV-STREAM-CM     CM Stream 2 [Source 2]       239.50.51.212  15212  OK       1430     0.34 Mbps  first packet after 0.12 s
+PV-STREAM-CM     CM Stream 3 [Source 1]       239.50.51.203  15203  OK       1371     0.33 Mbps  first packet after 0.13 s
+PV-STREAM-CM     CM Stream 3 [Source 2]       239.50.51.213  15213  OK       1366     0.33 Mbps  first packet after 0.14 s
+PV-STREAM-CM     CM Stream 4 [Source 1]       239.50.51.204  15204  OK       1299     0.31 Mbps  first packet after 0.12 s
+PV-STREAM-CM     CM Stream 4 [Source 2]       239.50.51.214  15214  OK       1284     0.30 Mbps  first packet after 0.21 s
+PV-STREAM-CM     CM Stream 5 [Source 1]       239.50.51.205  15205  NO DATA  0                                            
+PV-STREAM-CM     CM Stream 5 [Source 2]       239.50.51.215  15215  OK       1        0.00 Mbps  first packet after 9.64 s
+PV-STREAM-CM     CM common [Source 1/2]       239.50.51.200  15200  NO DATA  0                                            
+PV-STREAM-FO     FO Stream B (1) [Source 1]   239.50.51.51   15051  NO DATA  0                                            
+PV-STREAM-FO     FO Stream B (1) [Source 2]   239.50.51.151  15151  NO DATA  0                                            
+PV-STREAM-FO     FO Stream C (2) [Source 1]   239.50.51.52   15052  NO DATA  0                                            
+PV-STREAM-FO     FO Stream C (2) [Source 2]   239.50.51.152  15152  NO DATA  0                                            
+PV-STREAM-FO     FO Stream D (3) [Source 1]   239.50.51.53   15053  NO DATA  0                                            
+PV-STREAM-FO     FO Stream D (3) [Source 2]   239.50.51.153  15153  NO DATA  0                                            
+PV-STREAM-FO     FO Stream E (4) [Source 1]   239.50.51.54   15054  NO DATA  0                                            
+PV-STREAM-FO     FO Stream E (4) [Source 2]   239.50.51.154  15154  NO DATA  0                                            
+PV-STREAM-FO     FO Stream F (5) [Source 1]   239.50.51.55   15055  NO DATA  0                                            
+PV-STREAM-FO     FO Stream F (5) [Source 2]   239.50.51.155  15155  NO DATA  0                                            
+PV-STREAM-FO     FO Stream G (6) [Source 1]   239.50.51.56   15056  NO DATA  0                                            
+PV-STREAM-FO     FO Stream G (6) [Source 2]   239.50.51.156  15156  NO DATA  0                                            
+PV-STREAM-FO     FO Stream H (7) [Source 1]   239.50.51.57   15057  NO DATA  0                                            
+PV-STREAM-FO     FO Stream H (7) [Source 2]   239.50.51.157  15157  NO DATA  0                                            
+PV-STREAM-FO     FO Stream I (8) [Source 1]   239.50.51.58   15058  NO DATA  0                                            
+PV-STREAM-FO     FO Stream I (8) [Source 2]   239.50.51.158  15158  NO DATA  0                                            
+PV-STREAM-FO     FO Stream J (9) [Source 1]   239.50.51.59   15059  NO DATA  0                                            
+PV-STREAM-FO     FO Stream J (9) [Source 2]   239.50.51.159  15159  NO DATA  0                                            
+PV-STREAM-FO     FO Stream K (10) [Source 1]  239.50.51.60   15060  NO DATA  0                                            
+PV-STREAM-FO     FO Stream K (10) [Source 2]  239.50.51.160  15160  NO DATA  0                                            
+PV-STREAM-FO     FO Stream L (11) [Source 1]  239.50.51.61   15061  NO DATA  0                                            
+PV-STREAM-FO     FO Stream L (11) [Source 2]  239.50.51.161  15161  NO DATA  0                                            
+PV-STREAM-FO     FO Stream M (12) [Source 1]  239.50.51.62   15062  NO DATA  0                                            
+PV-STREAM-FO     FO Stream M (12) [Source 2]  239.50.51.162  15162  NO DATA  0                                            
+PV-STREAM-FO     FO Stream N (13) [Source 1]  239.50.51.63   15063  NO DATA  0                                            
+PV-STREAM-FO     FO Stream N (13) [Source 2]  239.50.51.163  15163  NO DATA  0                                            
+PV-STREAM-FO     FO Stream O (14) [Source 1]  239.50.51.64   15064  NO DATA  0                                            
+PV-STREAM-FO     FO Stream O (14) [Source 2]  239.50.51.164  15164  NO DATA  0                                            
+PV-STREAM-FO     FO Stream P (15) [Source 1]  239.50.51.65   15065  NO DATA  0                                            
+PV-STREAM-FO     FO Stream P (15) [Source 2]  239.50.51.165  15165  NO DATA  0                                            
+PV-STREAM-FO     FO Stream Q (16) [Source 1]  239.50.51.66   15066  NO DATA  0                                            
+PV-STREAM-FO     FO Stream Q (16) [Source 2]  239.50.51.166  15166  NO DATA  0                                            
+PV-STREAM-FO     FO Stream R (17) [Source 1]  239.50.51.67   15067  NO DATA  0                                            
+PV-STREAM-FO     FO Stream R (17) [Source 2]  239.50.51.167  15167  NO DATA  0                                            
+PV-STREAM-FO     FO Stream S (18) [Source 1]  239.50.51.68   15068  NO DATA  0                                            
+PV-STREAM-FO     FO Stream S (18) [Source 2]  239.50.51.168  15168  NO DATA  0                                            
+PV-STREAM-FO     FO common [Source 1/2]       239.50.51.50   15050  NO DATA  0                                            
+LPP              LPP FO [Source 1]            239.55.55.21   55021  OK       190      0.01 Mbps  first packet after 0.15 s
+LPP              LPP FO [Source 2]            239.55.55.121  55121  OK       188      0.01 Mbps  first packet after 0.19 s
+LPP              LPP COM [Source 1]           239.55.55.51   55051  NO DATA  0                                            
+MTBT-CM          CM 1 [Source 1]              239.60.60.41   16641  OK       95627    2.92 Mbps  first packet after 0.14 s
+MTBT-CM          CM 1 [Source 2]              239.60.60.31   10631  OK       95219    2.91 Mbps  first packet after 0.18 s
+MTBT-CM          CM 2 [Source 1]              239.60.60.42   16642  OK       106543   3.26 Mbps  first packet after 0.14 s
+MTBT-CM          CM 2 [Source 2]              239.60.60.32   10632  OK       105941   3.24 Mbps  first packet after 0.16 s
+MTBT-CM          CM 3 [Source 1]              239.60.60.43   16643  OK       109847   3.35 Mbps  first packet after 0.14 s
+MTBT-CM          CM 3 [Source 2]              239.60.60.33   10633  OK       109771   3.35 Mbps  first packet after 0.16 s
+MTBT-CM          CM 4 [Source 1]              239.60.60.44   16644  OK       106847   3.27 Mbps  first packet after 0.14 s
+MTBT-CM          CM 4 [Source 2]              239.60.60.34   10634  OK       106583   3.26 Mbps  first packet after 0.16 s
+MTBT-CM          CM 5 [Source 1]              239.60.60.45   16645  OK       1        0.00 Mbps  first packet after 4.30 s
+MTBT-CM          CM 5 [Source 2]              239.60.60.35   10635  OK       1        0.00 Mbps  first packet after 4.30 s
+MTBT-FO          FO 1 [Source 1]              239.70.70.41   17741  OK       175014   5.33 Mbps  first packet after 0.14 s
+MTBT-FO          FO 1 [Source 2]              239.70.70.31   10831  OK       174126   5.30 Mbps  first packet after 0.16 s
+MTBT-FO          FO 2 [Source 1]              239.70.70.42   17742  OK       162895   4.96 Mbps  first packet after 0.14 s
+MTBT-FO          FO 2 [Source 2]              239.70.70.32   10832  OK       160937   4.90 Mbps  first packet after 0.15 s
+MTBT-FO          FO 3 [Source 1]              239.70.70.43   17743  OK       166529   5.08 Mbps  first packet after 0.14 s
+MTBT-FO          FO 3 [Source 2]              239.70.70.33   10833  OK       166332   5.07 Mbps  first packet after 0.15 s
+MTBT-FO          FO 4 [Source 1]              239.70.70.44   17744  OK       180349   5.50 Mbps  first packet after 0.14 s
+MTBT-FO          FO 4 [Source 2]              239.70.70.34   10834  OK       179304   5.47 Mbps  first packet after 0.18 s
+MTBT-FO          FO 5 [Source 1]              239.70.70.45   17745  OK       183494   5.60 Mbps  first packet after 0.14 s
+MTBT-FO          FO 5 [Source 2]              239.70.70.35   10835  OK       183220   5.59 Mbps  first packet after 0.18 s
+MTBT-FO          FO 6 [Source 1]              239.70.70.46   17746  OK       179421   5.47 Mbps  first packet after 0.13 s
+MTBT-FO          FO 6 [Source 2]              239.70.70.36   10836  OK       178394   5.44 Mbps  first packet after 0.18 s
+MTBT-FO          FO 7 [Source 1]              239.70.70.47   17747  OK       163361   4.98 Mbps  first packet after 0.13 s
+MTBT-FO          FO 7 [Source 2]              239.70.70.37   10837  OK       161591   4.92 Mbps  first packet after 0.19 s
+MTBT-FO          FO 8 [Source 1]              239.70.70.48   17748  OK       150346   4.57 Mbps  first packet after 0.13 s
+MTBT-FO          FO 8 [Source 2]              239.70.70.38   10838  OK       152718   4.64 Mbps  first packet after 0.19 s
+MTBT-FO          FO 9 [Source 1]              239.70.70.49   17749  OK       148135   4.50 Mbps  first packet after 0.13 s
+MTBT-FO          FO 9 [Source 2]              239.70.70.39   10839  OK       149276   4.54 Mbps  first packet after 0.19 s
+MTBT-FO          FO 10 [Source 1]             239.70.70.50   17750  OK       229171   6.97 Mbps  first packet after 0.13 s
+MTBT-FO          FO 10 [Source 2]             239.70.70.40   10840  OK       226373   6.88 Mbps  first packet after 0.17 s
+MTBT-FO          FO 11 [Source 1]             239.70.70.61   17761  OK       292377   8.89 Mbps  first packet after 0.13 s
+MTBT-FO          FO 11 [Source 2]             239.70.70.71   10871  OK       292302   8.89 Mbps  first packet after 0.17 s
+MTBT-FO          FO 12 [Source 1]             239.70.70.62   17762  OK       271937   8.27 Mbps  first packet after 0.13 s
+MTBT-FO          FO 12 [Source 2]             239.70.70.72   10872  OK       269774   8.20 Mbps  first packet after 0.17 s
+MTBT-FO          FO 13 [Source 1]             239.70.70.63   17763  OK       177374   5.39 Mbps  first packet after 0.13 s
+MTBT-FO          FO 13 [Source 2]             239.70.70.73   10873  OK       177814   5.41 Mbps  first packet after 0.17 s
+MTBT-FO          FO 14 [Source 1]             239.70.70.64   17764  OK       310800   9.45 Mbps  first packet after 0.13 s
+MTBT-FO          FO 14 [Source 2]             239.70.70.74   10874  OK       313677   9.54 Mbps  first packet after 0.17 s
+MTBT-FO          FO 15 [Source 1]             239.70.70.65   17765  OK       176274   5.36 Mbps  first packet after 0.13 s
+MTBT-FO          FO 15 [Source 2]             239.70.70.75   10875  OK       176617   5.37 Mbps  first packet after 0.17 s
+MTBT-FO          FO 16 [Source 1]             239.70.70.66   17766  OK       272037   8.27 Mbps  first packet after 0.13 s
+MTBT-FO          FO 16 [Source 2]             239.70.70.76   10876  OK       269977   8.21 Mbps  first packet after 0.17 s
+MTBT-FO          FO 17 [Source 1]             239.70.70.67   17767  OK       239124   7.27 Mbps  first packet after 0.13 s
+MTBT-FO          FO 17 [Source 2]             239.70.70.77   10877  OK       233130   7.09 Mbps  first packet after 0.17 s
+MTBT-FO          FO 18 [Source 1]             239.70.70.68   17768  OK       199479   6.06 Mbps  first packet after 0.12 s
+MTBT-FO          FO 18 [Source 2]             239.70.70.78   10878  OK       194396   5.91 Mbps  first packet after 0.17 s
+MTBT-CD          CD 1 [Source 1]              239.80.80.41   18841  OK       33       0.00 Mbps  first packet after 0.12 s
+MTBT-CD          CD 1 [Source 2]              239.80.80.31   10831  OK       32       0.00 Mbps  first packet after 0.23 s
+MTBT-CD          CD 2 [Source 1]              239.80.80.42   18842  OK       2        0.00 Mbps  first packet after 3.22 s
+MTBT-CD          CD 2 [Source 2]              239.80.80.32   10832  OK       2        0.00 Mbps  first packet after 3.22 s
+MTBT-CO          CO 1 [Source 1]              239.90.90.41   19941  NO DATA  0                                            
+MTBT-CO          CO 1 [Source 2]              239.90.90.51   19951  NO DATA  0                                            
+TBT-RECOVERY     CM recovery                  172.28.124.34  10984  ERROR                        No route to host         
+TBT-RECOVERY     FO recovery                  172.28.124.30  10990  ERROR                        No route to host         
+TBT-RECOVERY     CD recovery                  172.28.124.32  10970  ERROR                        No route to host         
+TBT-RECOVERY     CO recovery                  172.19.125.84  10960  ERROR                        No route to host         
+SNAPSHOT-TCP     CM snapshot                  172.28.124.54  11984  ERROR                        No route to host         
+SNAPSHOT-TCP     FO snapshot                  172.28.124.54  11989  ERROR                        No route to host         
+SNAPSHOT-TCP     CD snapshot                  172.28.124.54  11985  ERROR                        No route to host         
+SNAPSHOT-SOLACE  CM Solace                    172.28.124.44  10987  ERROR                        No route to host         
+SNAPSHOT-SOLACE  FO Solace                    172.28.124.40  10986  ERROR                        No route to host         
+SNAPSHOT-SOLACE  CD Solace                    172.28.124.42  10988  ERROR                        No route to host         
+
+64 OK, 59 not OK, out of 123 endpoints.
+NO DATA hints: feed not subscribed/enabled by the exchange for this member, outside market hours,
+wrong --interface, IGMP join not reaching the switch, rp_filter dropping packets
+(sysctl net.ipv4.conf.<nic>.rp_filter=0 or 2), or a firewall (iptables/nft) on UDP.

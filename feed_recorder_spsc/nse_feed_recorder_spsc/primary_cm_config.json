@@ -1,0 +1,79 @@
+{
+    "NSE_Feed_Recorder_Settings": [
+        {
+            "DerivativeType": "CM",
+            "secondary_ip": "239.60.60.41",
+            "interface": "10.234.31.132",
+            "secondary_port": 16641,
+            "stream_id": 1,
+            "core_affinity": 0,
+            "writer_core_affinity": 1
+        },
+        {
+            "DerivativeType": "CM",
+            "secondary_ip": "239.60.60.42",
+            "interface": "10.234.31.132",
+            "secondary_port": 16642,
+            "stream_id": 2,
+            "core_affinity": 2,
+            "writer_core_affinity": 3
+        },
+        {
+            "DerivativeType": "CM",
+            "secondary_ip": "239.60.60.43",
+            "interface": "10.234.31.132",
+            "secondary_port": 16643,
+            "stream_id": 3,
+            "core_affinity": 4,
+            "writer_core_affinity": 5
+        },
+        {
+            "DerivativeType": "CM",
+            "secondary_ip": "239.60.60.44",
+            "interface": "10.234.31.132",
+            "secondary_port": 16644,
+            "stream_id": 4,
+            "core_affinity": 6,
+            "writer_core_affinity": 7
+        },
+        {
+            "DerivativeType": "CM",
+            "secondary_ip": "239.60.60.45",
+            "interface": "10.234.31.132",
+            "secondary_port": 16645,
+            "stream_id": 5,
+            "core_affinity": 8,
+            "writer_core_affinity": 9
+        },
+        {
+            "DerivativeType": "CD",
+            "secondary_ip": "239.80.80.41",
+            "interface": "10.234.31.132",
+            "secondary_port": 18841,
+            "stream_id": 1,
+            "core_affinity": 10,
+            "writer_core_affinity": 11
+        },
+        {
+            "DerivativeType": "CD",
+            "secondary_ip": "239.80.80.42",
+            "interface": "10.234.31.132",
+            "secondary_port": 18842,
+            "stream_id": 2,
+            "core_affinity": 12,
+            "writer_core_affinity": 13
+        }
+    ],
+    "base_path": "/data/tbt/",
+    "timestamp_source": "hardware",
+    "hw_timestamp_offset_ns": -37000000000,
+    "socket_rcvbuf_bytes": 67108864,
+    "busy_poll": true,
+    "spsc_queue_capacity": 262144,
+    "writer_idle_sleep_us": 50,
+    "write_buffer_bytes": 1048576,
+    "compression": "zstd",
+    "compression_level": 3,
+    "flush_interval_us": 1000,
+    "stats_interval_sec": 30
+}

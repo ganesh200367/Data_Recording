@@ -106,6 +106,12 @@ TCP = [
 # ----------------------------------------------------------------------------------------------------
 # Checks
 # ----------------------------------------------------------------------------------------------------
+def now():
+    """Local wall-clock time, to the millisecond, for the 'time' column."""
+    t = time.time()
+    return time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t)) + f".{int(t % 1 * 1000):03d}"
+
+
 def open_group(ip, port, interface):
     """Socket bound to (group, port) and joined on interface. Raises OSError on failure."""
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
@@ -153,6 +159,7 @@ def check_multicast(entries, interface, duration):
                     st["first"] = time.monotonic() - (end - duration)
     for s in socks:
         s.close()
+    logged = now()
 
     rows = []
     for e in entries:
@@ -164,7 +171,7 @@ def check_multicast(entries, interface, duration):
         else:
             status = "OK"
         rows.append({
-            "group": e[0], "name": f"{e[1]} [{e[2]}]", "ip": e[3], "port": e[4], "status": status,
+            "time": logged, "group": e[0], "name": f"{e[1]} [{e[2]}]", "ip": e[3], "port": e[4], "status": status,
             "packets": st["packets"],
             "rate": f"{st['bytes'] * 8 / duration / 1e6:.2f} Mbps" if st["packets"] else "",
             "detail": st["error"] or (f"first packet after {st['first']:.2f} s" if st["first"] is not None else ""),
@@ -190,7 +197,7 @@ def check_tcp_one(entry, timeout, source_ip):
         status, detail = "ERROR", ex.strerror or str(ex)
     finally:
         sock.close()
-    return {"group": group, "name": name, "ip": ip, "port": port, "status": status, "packets": "",
+    return {"time": now(), "group": group, "name": name, "ip": ip, "port": port, "status": status, "packets": "",
             "rate": "", "detail": detail}
 
 
@@ -201,7 +208,7 @@ def check_tcp(entries, timeout, source_ip):
 
 # ----------------------------------------------------------------------------------------------------
 def print_table(rows):
-    cols = ["group", "name", "ip", "port", "status", "packets", "rate", "detail"]
+    cols = ["time", "group", "name", "ip", "port", "status", "packets", "rate", "detail"]
     widths = {c: max(len(c), *(len(str(r[c])) for r in rows)) for c in cols}
     line = "  ".join(c.upper().ljust(widths[c]) for c in cols)
     print(line)
